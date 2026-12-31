@@ -1,0 +1,1 @@
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android"><item><shape><solid android:color="#12151C"/><corners android:radius="12dp"/></shape></item><item android:drawable="@drawable/ic_tv"/></layer-list>
