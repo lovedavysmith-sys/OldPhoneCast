@@ -2,7 +2,14 @@ plugins { id("com.android.application"); id("org.jetbrains.kotlin.android") }
 android {
     namespace = "com.example.cast"
     compileSdk = 34
-    defaultConfig { applicationId = "com.example.cast"; minSdk = 21; targetSdk = 34; versionCode = 1; versionName = "0.1" }
+    defaultConfig { applicationId = "com.example.cast"; minSdk = 21; targetSdk = 34; versionCode = System.getenv("GITHUB_RUN_NUMBER")?.toInt()?.plus(10) ?: 4; versionName = "0.4"
+        buildConfigField("String", "REPO", "\"${System.getenv("GITHUB_REPOSITORY") ?: ""}\"") }
+    buildFeatures { buildConfig = true }
+    val pass = System.getenv("KEYSTORE_PASSWORD")
+    if (!pass.isNullOrEmpty()) signingConfigs.getByName("debug") {
+        storeFile = rootProject.file("release.p12"); storeType = "pkcs12"
+        storePassword = pass; keyAlias = "cast"; keyPassword = pass
+    }
     compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
     kotlinOptions { jvmTarget = "17" }
 }
