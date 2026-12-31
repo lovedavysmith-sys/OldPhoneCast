@@ -1,5 +1,7 @@
 name: Build APK
 on: [push, workflow_dispatch]
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -9,6 +11,11 @@ jobs:
         with: { distribution: temurin, java-version: '17' }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '8.7' }
+      - run: echo "$KEY" | base64 -d > release.p12
+        env: { KEY: '${{ secrets.KEYSTORE_B64 }}' }
       - run: gradle assembleDebug
+        env: { KEYSTORE_PASSWORD: '${{ secrets.KEYSTORE_PASSWORD }}' }
       - uses: actions/upload-artifact@v4
         with: { name: apk, path: app/build/outputs/apk/debug/app-debug.apk }
+      - run: gh release create "v$((GITHUB_RUN_NUMBER+10))" app/build/outputs/apk/debug/app-debug.apk --latest --notes update
+        env: { GH_TOKEN: '${{ github.token }}' }
