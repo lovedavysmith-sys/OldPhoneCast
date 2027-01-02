@@ -2,7 +2,7 @@ plugins { id("com.android.application"); id("org.jetbrains.kotlin.android") }
 android {
     namespace = "com.example.cast"
     compileSdk = 34
-    defaultConfig { applicationId = "com.example.cast"; minSdk = 21; targetSdk = 34; versionCode = System.getenv("GITHUB_RUN_NUMBER")?.toInt()?.plus(10) ?: 4; versionName = "0.4"
+    defaultConfig { applicationId = "com.example.cast"; minSdk = 21; targetSdk = 34; versionCode = System.getenv("GITHUB_RUN_NUMBER")?.toInt()?.plus(10) ?: 7; versionName = "0.7"
         buildConfigField("String", "REPO", "\"${System.getenv("GITHUB_REPOSITORY") ?: ""}\"") }
     buildFeatures { buildConfig = true }
     val pass = System.getenv("KEYSTORE_PASSWORD")
